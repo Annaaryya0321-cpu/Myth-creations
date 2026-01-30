@@ -1,0 +1,79 @@
+// Theme toggle
+document.getElementById('themeToggle').addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+});
+
+// Page navigation
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    if (pageId === 'portfolio' || pageId === 'store') renderGallery(pageId);
+}
+
+// Render gallery/shop
+function renderGallery(type) {
+    const container = document.getElementById(type === 'portfolio' ? 'gallery' : 'shopGrid');
+    container.innerHTML = '';
+    artworks.forEach(art => {
+        const item = document.createElement('div');
+        item.className = 'item';
+        item.innerHTML = `
+            <img src="${art.image}" alt="${art.title}">
+            <h3>${art.title}</h3>
+            <p>${art.category} - $${art.price}</p>
+            <button onclick="viewDetail(${art.id})">View</button>
+            ${type === 'store' ? `<button onclick="addToCart(${art.id})">Add to Cart</button>` : ''}
+        `;
+        container.appendChild(item);
+    });
+}
+
+// View artwork detail
+function viewDetail(id) {
+    const art = artworks.find(a => a.id === id);
+    document.getElementById('detailContent').innerHTML = `
+        <img src="${art.image}" alt="${art.title}" style="width:100%;">
+        <h2>${art.title}</h2>
+        <p>${art.description}</p>
+        <p>Price: $${art.price}</p>
+        <button onclick="addToCart(${art.id})">Add to Cart</button>
+    `;
+    showPage('artworkDetail');
+}
+
+// Cart functionality (using localStorage)
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+function addToCart(id) {
+    cart.push(artworks.find(a => a.id === id));
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+}
+function updateCartCount() {
+    document.getElementById('cartCount').textContent = cart.length;
+}
+function renderCart() {
+    const container = document.getElementById('cartItems');
+    container.innerHTML = cart.map(item => `<p>${item.title} - $${item.price}</p>`).join('');
+}
+document.getElementById('cartIcon').addEventListener('click', () => {
+    renderCart();
+    showPage('cart');
+});
+
+// Checkout simulation
+function checkout() {
+    showPage('checkout');
+}
+document.getElementById('paymentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Simulate payment success
+    document.getElementById('downloadLink').href = cart[0].file; // Download first item
+    cart = [];
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    showPage('success');
+});
+
+// Initial setup
+updateCartCount();
+showPage('home');

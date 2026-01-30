@@ -1,0 +1,7 @@
+/* Light theme (default) */
+body { background: white; color: black; }
+
+/* Dark theme */
+body.dark { background: #222; color: white; }
+body.dark header { background: #111; }
+body.dark .item { border-color: #555; }

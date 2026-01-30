@@ -1,0 +1,14 @@
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    alert(`Message sent: ${name}, ${email}, ${message}`); // Simulate send
+});
+
+// Login form (dummy)
+document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Login successful (simulated)');
+});
